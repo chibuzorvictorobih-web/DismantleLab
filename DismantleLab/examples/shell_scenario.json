@@ -1,0 +1,41 @@
+{
+  "model": "DismantleLab 1.0.0",
+  "equipment_si": {
+    "kind": "Cylindrical shell",
+    "length": 4,
+    "breadth": 1.8,
+    "thickness": 0.012,
+    "density": 7850
+  },
+  "limits_si": {
+    "mass": 250,
+    "length": 1.5,
+    "developed_width": 2
+  },
+  "assumptions": {
+    "rate_m_h": 2,
+    "allowance_min": 10,
+    "hourly_cost": 50,
+    "per_piece_cost": 10,
+    "fixed_cost": 0
+  },
+  "currency": "CU (generic)",
+  "result": {
+    "Axial divisions": 3,
+    "Across divisions": 3,
+    "Pieces": 9,
+    "Piece mass (kg)": 235.17208622536333,
+    "Piece length (m)": 1.3333333333333333,
+    "Developed width (m)": 1.8723892215395166,
+    "Path length (m)": 23.234335329237098,
+    "Seam lines": 5,
+    "Active time (h)": 11.617167664618549,
+    "Allowance (h)": 0.8333333333333334,
+    "Total time (h)": 12.450500997951883,
+    "Estimated cost": 712.5250498975942,
+    "Passes limits": true,
+    "Exceeded limits": ""
+  },
+  "total_mass_kg": 2116.54877602827,
+  "limitation": "Conceptual illustrative example only."
+}
