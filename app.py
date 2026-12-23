@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from dismantlelab.model import Equipment, Plan, Assumptions, Limits, evaluate, search, result_row
-from dismantlelab.visuals import layout_figure, cylinder_figure
+from dismantlelab.visuals import layout_figure, cylinder_figure, cylinder_isometric_figure
 
 st.set_page_config(page_title="DismantleLab", page_icon="⚙️", layout="wide")
 st.title("DismantleLab")
@@ -73,8 +73,15 @@ with design:
         st.caption("Equal divisions; schematic axes are independently scaled. " + ("The dashed cylinder edges represent one shared closing seam when sectors > 1. Distances use the mid-wall surface." if equipment.cylindrical else "Plate coordinates are shown in plan view."))
     with right:
         if equipment.cylindrical:
-            st.markdown("**3D mid-wall geometry**")
-            st.plotly_chart(cylinder_figure(equipment,selected),width="stretch")
+            interactive_3d = st.session_state.get("interactive_3d", False)
+            if interactive_3d:
+                st.markdown("**Interactive 3D mid-wall geometry**")
+                st.plotly_chart(cylinder_figure(equipment,selected),width="stretch")
+            else:
+                st.markdown("**Isometric mid-wall geometry**")
+                st.plotly_chart(cylinder_isometric_figure(equipment,selected),width="stretch")
+                st.caption("Visible surface only; dashed rear rim is open. Schematic proportions may be adjusted for clarity.")
+            st.checkbox("Interactive 3D (requires WebGL)", key="interactive_3d")
         else:
             st.markdown("**Plate geometry**")
             st.metric("Plate thickness",f"{thickness:.2f} mm")
@@ -122,7 +129,7 @@ with compare:
         c3.metric("Best estimated cost",f"{best.estimated_cost:,.2f} {currency.split()[0]}",f"{best.estimated_cost-selected.estimated_cost:+,.2f} vs selected",delta_color="inverse")
         df = pd.DataFrame([result_row(r) for r in ranked])
         st.markdown("**Feasible design space**")
-        chart = px.scatter(df,x="Total time (h)",y="Estimated cost",color="Piece mass (kg)",color_continuous_scale="Teal",
+        chart = px.scatter(df,x="Total time (h)",y="Estimated cost",color="Piece mass (kg)",color_continuous_scale="Teal",render_mode="svg",
             hover_data=["Axial divisions","Across divisions","Pieces","Path length (m)"],
             labels={"Estimated cost":f"Estimated cost ({currency.split()[0]})"})
         chart.add_scatter(x=[best.total_hours],y=[best.estimated_cost],mode="markers",

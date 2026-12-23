@@ -9,7 +9,7 @@ DismantleLab is an interactive Python engineering tool for exploring equal-divis
 ## What it does
 
 - Calculates exact cylindrical annulus or rectangular plate volume and mass.
-- Builds axial/width division grids with an interactive developed segmentation map and a cylindrical mid-wall 3D view.
+- Builds axial/width division grids with an interactive developed segmentation map and a browser-compatible isometric cylinder view, with optional interactive 3D (requires WebGL).
 - Checks equal-piece mass, axial length and developed width against user-defined limits.
 - Estimates boundary length, illustrative time and cost using editable assumptions.
 - Enumerates the bounded integer design space; ranks feasible plans by cost, time or piece count.
@@ -72,7 +72,7 @@ No API key, credential, external database or network service is required at runt
 ```text
 app.py                     Interactive dashboard
 dismantlelab/model.py      Geometry, estimates, constraints and search
-dismantlelab/visuals.py    Plotly developed and 3D visualizations
+dismantlelab/visuals.py    Plotly developed, isometric and optional 3D visualizations
 tests/test_model.py        Analytical verification
 tests/test_app.py          Streamlit interaction checks
 examples/                  Reproducible illustrative scenario
